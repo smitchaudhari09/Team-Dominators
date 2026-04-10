@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+.dark body {
+  @apply bg-slate-900 text-slate-100;
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+  50% { box-shadow: 0 0 20px 10px rgba(99, 102, 241, 0.2); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Staggered animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Nutrition label styles */
+.nutrition-label {
+  @apply border-2 border-slate-900 dark:border-slate-100 rounded-lg;
+}
+
+.nutrition-label-header {
+  @apply bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-3 rounded-t-lg;
+}
+
+.nutrition-divider {
+  @apply border-t-2 border-slate-900 dark:border-slate-100;
+}
+
+/* Grade badge styles */
+.grade-badge {
+  @apply w-24 h-24 rounded-full flex items-center justify-center font-bold text-3xl;
+  @apply shadow-lg transform rotate-3;
+}
+
+.grade-a { @apply bg-safe text-white; }
+.grade-b { @apply bg-blue-500 text-white; }
+.grade-c { @apply bg-yellow-500 text-white; }
+.grade-d { @apply bg-moderate text-white; }
+.grade-f { @apply bg-risky text-white; }
+
+/* Risk meter */
+.risk-meter {
+  @apply relative h-4 rounded-full overflow-hidden;
+}
+
+.risk-low { @apply bg-gradient-to-r from-safe to-green-400; }
+.risk-medium { @apply bg-gradient-to-r from-yellow-400 to-moderate; }
+.risk-high { @apply bg-gradient-to-r from-moderate to-risky; }
+
+/* Card hover effects */
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+}
+
+/* Glassmorphism */
+.glass {
+  @apply bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg;
+}
+
+/* Progress bar animations */
+.progress-bar {
+  @apply h-2 rounded-full transition-all duration-1000 ease-out;
+}
